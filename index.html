@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet the Dev Team</title>
+
+  <style>
+    body {
+      background-color: #0b1b33;
+      color: white;
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      height: 100vh;
+    }
+
+    /* Floating Button */
+    .floating-btn {
+      position: fixed;
+      bottom: 70px;
+      right: 30px;
+      background-color: #2ecc71;
+      color: white;
+      font-size: 32px;
+      border-radius: 50%;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      z-index: 10;
+    }
+    .floating-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* Team Section */
+    .team-section {
+      display: none;
+      position: fixed;
+      top: 40%;
+      left: 10%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      animation: fadeIn 1s ease forwards;
+      padding: 40px 50px;
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(15px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      width: 700px;
+      max-width: 95%;
+    }
+
+    .team-section h1 {
+      font-size: 1.8rem;
+      color: #00ffc8;
+      text-shadow: 0 0 10px rgba(0, 255, 200, 0.4);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .team-section p {
+      font-size: 1rem;
+      color: #e0e0e0;
+      margin-bottom: 25px;
+      opacity: 0.9;
+    }
+
+    /* Team Members (5 per row) */
+    .team-members {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 15px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .member {
+      flex: 1 1 calc(20% - 10px); /* 5 per row */
+      text-align: center;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 8px 10px;
+      border-radius: 14px;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      min-width: 90px;
+    }
+
+    .member:hover {
+      background: rgba(0, 255, 200, 0.3);
+      transform: translateY(-3px);
+      box-shadow: 0 4px 15px rgba(0, 255, 200, 0.4);
+    }
+
+    /* Popup Modal */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(8px);
+      z-index: 999;
+    }
+
+    .popup-content {
+      position: relative;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-radius: 25px;
+      padding: 45px 40px;
+      width: 380px;
+      text-align: center;
+      backdrop-filter: blur(25px) saturate(180%);
+      -webkit-backdrop-filter: blur(25px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 50px rgba(0, 0, 0, 0.6);
+      animation: fadeIn 0.4s ease forwards;
+      transform: scale(0.9);
+    }
+
+    .popup-content::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 25px;
+      padding: 2px;
+      background: linear-gradient(135deg, #00ffd0, #008cff);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .popup-content img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 18px;
+      box-shadow: 0 0 30px rgba(0, 255, 200, 0.5);
+      border: 3px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .popup-content h2 {
+      color: #00ffd0;
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .popup-content h4 {
+      font-weight: 500;
+      opacity: 0.9;
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+    }
+
+    .popup-content p {
+      font-size: 0.95rem;
+      color: #e0e0e0;
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 25px;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Floating Button -->
+  <div class="floating-btn" id="teamBtn">👥</div>
+
+  <!-- Team Section -->
+  <div class="team-section" id="teamSection">
+    <h1>Our Web Development Team</h1>
+    <p>Meet the creative minds behind this project.</p>
+
+    <div class="team-members">
+      <div class="member" data-name="Yihyun" data-position="Frontend Developer" data-description="Expert in crafting elegant and responsive interfaces." data-image="yihyun.jpg">Yihyun</div>
+      <div class="member" data-name="Kai" data-position="Backend Developer" data-description="Handles server logic and data integration." data-image="kai.jpg">Kai</div>
+      <div class="member" data-name="Sora" data-position="UI/UX Designer" data-description="Designs user-friendly layouts and prototypes." data-image="sora.jpg">Sora</div>
+      <div class="member" data-name="Luna" data-position="Project Manager" data-description="Oversees the team’s workflow and delivery." data-image="luna.jpg">Luna</div>
+      <div class="member" data-name="Luz" data-position="QA Tester" data-description="Ensures quality and bug-free releases." data-image="luz.jpg">Luz</div>
+
+      <div class="member" data-name="Rei" data-position="Database Engineer" data-description="Maintains structured data systems." data-image="rei.jpg">Rei</div>
+      <div class="member" data-name="Noa" data-position="Security Analyst" data-description="Focuses on securing app infrastructure." data-image="noa.jpg">Noa</div>
+      <div class="member" data-name="Mika" data-position="Graphic Designer" data-description="Creates visuals and graphic assets." data-image="mika.jpg">Mika</div>
+      <div class="member" data-name="Asa" data-position="DevOps Engineer" data-description="Automates deployment and CI/CD pipelines." data-image="asa.jpg">Asa</div>
+      <div class="member" data-name="Ren" data-position="Mobile Developer" data-description="Builds responsive and cross-platform apps." data-image="ren.jpg">Ren</div>
+
+      <div class="member" data-name="Tae" data-position="Full Stack Developer" data-description="Bridges front-end and back-end development." data-image="tae.jpg">Tae</div>
+      <div class="member" data-name="Ira" data-position="Product Owner" data-description="Aligns product goals with user needs." data-image="ira.jpg">Ira</div>
+      <div class="member" data-name="Jun" data-position="Software Engineer" data-description="Contributes to core system logic." data-image="jun.jpg">Jun</div>
+      <div class="member" data-name="Ami" data-position="UI Designer" data-description="Designs clean and intuitive interfaces." data-image="ami.jpg">Ami</div>
+      <div class="member" data-name="Ken" data-position="Support Engineer" data-description="Provides maintenance and support." data-image="ken.jpg">Ken</div>
+    </div>
+  </div>
+
+  <!-- Popup -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <span class="close">&times;</span>
+      <img id="popupImage" src="" alt="">
+      <h2 id="popupName"></h2>
+      <h4 id="popupPosition"></h4>
+      <p id="popupDescription"></p>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const teamBtn = document.getElementById("teamBtn");
+      const teamSection = document.getElementById("teamSection");
+      const popup = document.getElementById("popup");
+      const closePopup = document.querySelector(".close");
+      const popupImage = document.getElementById("popupImage");
+      const popupName = document.getElementById("popupName");
+      const popupPosition = document.getElementById("popupPosition");
+      const popupDescription = document.getElementById("popupDescription");
+
+      let visible = false;
+
+      teamBtn.addEventListener("click", () => {
+        visible = !visible;
+        teamSection.style.display = visible ? "block" : "none";
+        teamSection.style.animation = visible ? "fadeIn 0.6s ease forwards" : "";
+      });
+
+      document.querySelectorAll(".member").forEach(member => {
+        member.addEventListener("click", () => {
+          popupImage.src = member.dataset.image;
+          popupName.textContent = member.dataset.name;
+          popupPosition.textContent = member.dataset.position;
+          popupDescription.textContent = member.dataset.description;
+          popup.style.display = "flex";
+        });
+      });
+
+      closePopup.addEventListener("click", () => {
+        popup.style.display = "none";
+      });
+
+      window.addEventListener("click", e => {
+        if (e.target === popup) popup.style.display = "none";
+      });
+    });
+  </script>
+</body>
+</html>
